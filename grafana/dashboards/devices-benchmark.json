@@ -102,6 +102,10 @@
         "defaults": {
           "unit": "celsius",
           "displayName": "${__field.labels.key}",
+          "color": {
+            "mode": "shades",
+            "fixedColor": "blue"
+          },
           "custom": {
             "lineWidth": 1,
             "fillOpacity": 0,
@@ -321,6 +325,10 @@
         "defaults": {
           "unit": "celsius",
           "displayName": "${__field.labels.key}",
+          "color": {
+            "mode": "shades",
+            "fixedColor": "blue"
+          },
           "custom": {
             "lineWidth": 1,
             "fillOpacity": 0,
@@ -538,6 +546,10 @@
         "defaults": {
           "unit": "celsius",
           "displayName": "${__field.labels.key}",
+          "color": {
+            "mode": "shades",
+            "fixedColor": "blue"
+          },
           "custom": {
             "lineWidth": 1,
             "fillOpacity": 0,

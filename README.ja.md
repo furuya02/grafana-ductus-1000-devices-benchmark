@@ -2,7 +2,7 @@
 
 [English](README.md) | 日本語
 
-1000 台のデバイスが 1 分ごとに記録した 7 日分のデータ（約 1,008 万件）を DynamoDB に入れ、OSS の [Ductus（dynamodb-timeseries-api）](https://github.com/furuya02/dynamodb-timeseries-api) 経由で Grafana に表示するときの、応答時間・読んだ件数・消費 RCU を計測するサンプルです。Ductus のコードは変えず、設定ファイル（ductus/datasets.yaml）、計測スクリプト、ダッシュボードだけを用意しています。
+1000 台のデバイスが 1 分ごとに記録した 7 日分のデータ（約 1,008 万件）を DynamoDB に入れ、[Ductus（dynamodb-timeseries-api）](https://github.com/furuya02/dynamodb-timeseries-api) 経由で Grafana に表示するときの、応答時間・読んだ件数・消費 RCU を計測するサンプルです。Ductus のコードは変えず、設定ファイル（ductus/datasets.yaml）、計測スクリプト、ダッシュボードだけを用意しています。
 
 注意: データの投入（pnpm seed）は、DynamoDB のオンデマンドの書き込みで約 $7 かかります（ap-northeast-1、約 1,008 万件 × $0.715 / 100 万件）。確認が終わったら、必ず片付けの手順でテーブルを削除してください。
 
