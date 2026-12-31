@@ -2,7 +2,7 @@
 
 English | [日本語](README.ja.md)
 
-A sample that writes 7 days of data recorded every minute by 1000 devices (about 10.08 million items) into DynamoDB, and measures the response time, the number of items read, and the consumed RCU when showing it in Grafana through the OSS [Ductus (dynamodb-timeseries-api)](https://github.com/furuya02/dynamodb-timeseries-api). The Ductus code is not modified; this repository only provides a configuration file (ductus/datasets.yaml), a benchmark script, and a dashboard.
+A sample that writes 7 days of data recorded every minute by 1000 devices (about 10.08 million items) into DynamoDB, and measures the response time, the number of items read, and the consumed RCU when showing it in Grafana through [Ductus (dynamodb-timeseries-api)](https://github.com/furuya02/dynamodb-timeseries-api). The Ductus code is not modified; this repository only provides a configuration file (ductus/datasets.yaml), a benchmark script, and a dashboard.
 
 Note: writing the data (pnpm seed) costs about $7 for DynamoDB on-demand writes (ap-northeast-1, about 10.08 million items × $0.715 per million). Delete the table with the cleanup steps when you are done.
 
