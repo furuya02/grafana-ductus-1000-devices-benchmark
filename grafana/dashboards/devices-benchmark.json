@@ -1,0 +1,666 @@
+{
+  "uid": "devices-benchmark",
+  "title": "1000 devices benchmark (Ductus)",
+  "timezone": "Asia/Tokyo",
+  "schemaVersion": 41,
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "refresh": "",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "20 台 × 24 時間（5 分平均、既定の上限）",
+      "description": "dataset=devices、interval=5m",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "tsapi"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 17,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "tsapi"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "url": "query",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "dataset",
+                "value": "devices"
+              },
+              {
+                "key": "key",
+                "value": "device-0001,device-0002,device-0003,device-0004,device-0005,device-0006,device-0007,device-0008,device-0009,device-0010,device-0011,device-0012,device-0013,device-0014,device-0015,device-0016,device-0017,device-0018,device-0019,device-0020"
+              },
+              {
+                "key": "from",
+                "value": "${__from}"
+              },
+              {
+                "key": "to",
+                "value": "${__to}"
+              },
+              {
+                "key": "fields",
+                "value": "temperature"
+              },
+              {
+                "key": "interval",
+                "value": "5m"
+              }
+            ]
+          },
+          "root_selector": "rows",
+          "columns": [
+            {
+              "selector": "time",
+              "text": "time",
+              "type": "timestamp_epoch"
+            },
+            {
+              "selector": "key",
+              "text": "key",
+              "type": "string"
+            },
+            {
+              "selector": "temperature",
+              "text": "temperature",
+              "type": "number"
+            }
+          ],
+          "filters": [],
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "partitionByValues",
+          "options": {
+            "fields": [
+              "key"
+            ],
+            "keepFields": false
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "displayName": "${__field.labels.key}",
+          "custom": {
+            "lineWidth": 1,
+            "fillOpacity": 0,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "timeFrom": "24h"
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "API の情報（meta）",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "tsapi"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 7,
+        "x": 17,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "tsapi"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "url": "query",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "dataset",
+                "value": "devices"
+              },
+              {
+                "key": "key",
+                "value": "device-0001,device-0002,device-0003,device-0004,device-0005,device-0006,device-0007,device-0008,device-0009,device-0010,device-0011,device-0012,device-0013,device-0014,device-0015,device-0016,device-0017,device-0018,device-0019,device-0020"
+              },
+              {
+                "key": "from",
+                "value": "${__from}"
+              },
+              {
+                "key": "to",
+                "value": "${__to}"
+              },
+              {
+                "key": "fields",
+                "value": "temperature"
+              },
+              {
+                "key": "interval",
+                "value": "5m"
+              }
+            ]
+          },
+          "root_selector": "meta",
+          "columns": [
+            {
+              "selector": "items",
+              "text": "読んだ件数（items）",
+              "type": "number"
+            },
+            {
+              "selector": "consumedRcu",
+              "text": "消費 RCU（consumedRcu）",
+              "type": "number"
+            },
+            {
+              "selector": "points",
+              "text": "返した点の数（points）",
+              "type": "number"
+            },
+            {
+              "selector": "truncatedBy",
+              "text": "打ち切った上限（truncatedBy）",
+              "type": "string"
+            }
+          ],
+          "filters": [],
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "noValue": "なし"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/",
+          "values": false
+        },
+        "orientation": "horizontal",
+        "textMode": "value_and_name",
+        "colorMode": "none",
+        "graphMode": "none"
+      },
+      "timeFrom": "24h"
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "20 台 × 7 日（1 時間平均、既定の上限）",
+      "description": "dataset=devices、interval=1h。maxItems（50,000 件）で打ち切られる",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "tsapi"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 17,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "tsapi"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "url": "query",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "dataset",
+                "value": "devices"
+              },
+              {
+                "key": "key",
+                "value": "device-0001,device-0002,device-0003,device-0004,device-0005,device-0006,device-0007,device-0008,device-0009,device-0010,device-0011,device-0012,device-0013,device-0014,device-0015,device-0016,device-0017,device-0018,device-0019,device-0020"
+              },
+              {
+                "key": "from",
+                "value": "${__from}"
+              },
+              {
+                "key": "to",
+                "value": "${__to}"
+              },
+              {
+                "key": "fields",
+                "value": "temperature"
+              },
+              {
+                "key": "interval",
+                "value": "1h"
+              }
+            ]
+          },
+          "root_selector": "rows",
+          "columns": [
+            {
+              "selector": "time",
+              "text": "time",
+              "type": "timestamp_epoch"
+            },
+            {
+              "selector": "key",
+              "text": "key",
+              "type": "string"
+            },
+            {
+              "selector": "temperature",
+              "text": "temperature",
+              "type": "number"
+            }
+          ],
+          "filters": [],
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "partitionByValues",
+          "options": {
+            "fields": [
+              "key"
+            ],
+            "keepFields": false
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "displayName": "${__field.labels.key}",
+          "custom": {
+            "lineWidth": 1,
+            "fillOpacity": 0,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "API の情報（meta）",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "tsapi"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 7,
+        "x": 17,
+        "y": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "tsapi"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "url": "query",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "dataset",
+                "value": "devices"
+              },
+              {
+                "key": "key",
+                "value": "device-0001,device-0002,device-0003,device-0004,device-0005,device-0006,device-0007,device-0008,device-0009,device-0010,device-0011,device-0012,device-0013,device-0014,device-0015,device-0016,device-0017,device-0018,device-0019,device-0020"
+              },
+              {
+                "key": "from",
+                "value": "${__from}"
+              },
+              {
+                "key": "to",
+                "value": "${__to}"
+              },
+              {
+                "key": "fields",
+                "value": "temperature"
+              },
+              {
+                "key": "interval",
+                "value": "1h"
+              }
+            ]
+          },
+          "root_selector": "meta",
+          "columns": [
+            {
+              "selector": "items",
+              "text": "読んだ件数（items）",
+              "type": "number"
+            },
+            {
+              "selector": "consumedRcu",
+              "text": "消費 RCU（consumedRcu）",
+              "type": "number"
+            },
+            {
+              "selector": "points",
+              "text": "返した点の数（points）",
+              "type": "number"
+            },
+            {
+              "selector": "truncatedBy",
+              "text": "打ち切った上限（truncatedBy）",
+              "type": "string"
+            }
+          ],
+          "filters": [],
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "noValue": "なし"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/",
+          "values": false
+        },
+        "orientation": "horizontal",
+        "textMode": "value_and_name",
+        "colorMode": "none",
+        "graphMode": "none"
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "20 台 × 7 日（1 時間平均、上限を引き上げ）",
+      "description": "dataset=devices_wide、interval=1h",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "tsapi"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 17,
+        "x": 0,
+        "y": 18
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "tsapi"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "url": "query",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "dataset",
+                "value": "devices_wide"
+              },
+              {
+                "key": "key",
+                "value": "device-0001,device-0002,device-0003,device-0004,device-0005,device-0006,device-0007,device-0008,device-0009,device-0010,device-0011,device-0012,device-0013,device-0014,device-0015,device-0016,device-0017,device-0018,device-0019,device-0020"
+              },
+              {
+                "key": "from",
+                "value": "${__from}"
+              },
+              {
+                "key": "to",
+                "value": "${__to}"
+              },
+              {
+                "key": "fields",
+                "value": "temperature"
+              },
+              {
+                "key": "interval",
+                "value": "1h"
+              }
+            ]
+          },
+          "root_selector": "rows",
+          "columns": [
+            {
+              "selector": "time",
+              "text": "time",
+              "type": "timestamp_epoch"
+            },
+            {
+              "selector": "key",
+              "text": "key",
+              "type": "string"
+            },
+            {
+              "selector": "temperature",
+              "text": "temperature",
+              "type": "number"
+            }
+          ],
+          "filters": [],
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "partitionByValues",
+          "options": {
+            "fields": [
+              "key"
+            ],
+            "keepFields": false
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "displayName": "${__field.labels.key}",
+          "custom": {
+            "lineWidth": 1,
+            "fillOpacity": 0,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "API の情報（meta）",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "tsapi"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 7,
+        "x": 17,
+        "y": 18
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "tsapi"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "url": "query",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "dataset",
+                "value": "devices_wide"
+              },
+              {
+                "key": "key",
+                "value": "device-0001,device-0002,device-0003,device-0004,device-0005,device-0006,device-0007,device-0008,device-0009,device-0010,device-0011,device-0012,device-0013,device-0014,device-0015,device-0016,device-0017,device-0018,device-0019,device-0020"
+              },
+              {
+                "key": "from",
+                "value": "${__from}"
+              },
+              {
+                "key": "to",
+                "value": "${__to}"
+              },
+              {
+                "key": "fields",
+                "value": "temperature"
+              },
+              {
+                "key": "interval",
+                "value": "1h"
+              }
+            ]
+          },
+          "root_selector": "meta",
+          "columns": [
+            {
+              "selector": "items",
+              "text": "読んだ件数（items）",
+              "type": "number"
+            },
+            {
+              "selector": "consumedRcu",
+              "text": "消費 RCU（consumedRcu）",
+              "type": "number"
+            },
+            {
+              "selector": "points",
+              "text": "返した点の数（points）",
+              "type": "number"
+            },
+            {
+              "selector": "truncatedBy",
+              "text": "打ち切った上限（truncatedBy）",
+              "type": "string"
+            }
+          ],
+          "filters": [],
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "noValue": "なし"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/",
+          "values": false
+        },
+        "orientation": "horizontal",
+        "textMode": "value_and_name",
+        "colorMode": "none",
+        "graphMode": "none"
+      }
+    }
+  ]
+}

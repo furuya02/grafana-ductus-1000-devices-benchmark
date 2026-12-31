@@ -1,0 +1,28 @@
+# Ductus の設定（このファイルを -c config= で指定してデプロイする）
+# 参考: https://github.com/furuya02/dynamodb-timeseries-api/blob/v0.1.0/docs/ja/02-datasets.md
+datasets:
+  # 上限は既定のまま（maxRange 31d / maxItems 50000 / maxPages 100 / maxRcu 1000 / maxKeys 20）
+  devices:
+    description: Temperature and humidity of 1000 devices per minute (default limits)
+    table: grafana-ductus-1000-devices-benchmark-devices
+    partitionKey: { name: deviceId }
+    sortKey: { name: ts, format: epoch_ms }
+    keys: { pattern: "^device-\\d{4}$" }
+    fields:
+      - { name: temperature, unit: celsius }
+      - { name: humidity, unit: percent }
+  # 同じテーブルを、上限を引き上げて読む（どこまで読めるかを確かめる用）
+  devices_wide:
+    description: Same table with raised limits
+    table: grafana-ductus-1000-devices-benchmark-devices
+    partitionKey: { name: deviceId }
+    sortKey: { name: ts, format: epoch_ms }
+    keys: { pattern: "^device-\\d{4}$" }
+    fields:
+      - { name: temperature, unit: celsius }
+      - { name: humidity, unit: percent }
+    limits:
+      maxItems: 20000000
+      maxPages: 100000
+      maxRcu: 200000
+      maxKeys: 1000
